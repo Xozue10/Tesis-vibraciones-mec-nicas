@@ -1,0 +1,58 @@
+% ---------- portada.tex ----------
+% En el preámbulo de preliminar.tex (documento principal) añade:
+%   \usepackage[utf8]{inputenc}
+%   \usepackage[T1]{fontenc}
+%   \usepackage{helvet}            % para fuente Arial/Helvetica
+%   \usepackage{graphicx}
+%   \usepackage{svg}
+%   \svgsetup{inkscapelatex=false} % si usas SVG
+%
+% (No cambies la familia default del documento: sólo la portada será sans serif)
+
+\begin{titlepage}
+  \sffamily    % TODO el contenido de la portada en Arial/Helvetica
+  \centering
+  \vspace*{-1cm}
+
+  % Logos superiores
+  \makebox[\textwidth]{%
+    \includegraphics[height=2cm]{IMÁGENES/SEP.png}\hfill
+    \includegraphics[height=2cm]{IMÁGENES/tecnm.png}\hfill
+    \includegraphics[height=2cm]{IMÁGENES/ITLM.png}%
+  }
+  \vspace{1cm}
+
+  % Nombre de la institución (28 pt)
+  {\fontsize{28}{28}\selectfont Instituto Tecnológico de Los Mochis\par}
+  \vspace{2cm}
+
+  % Título del reporte (20 pt)
+  
+ 
+
+  % Título del Reporte Preliminar (18 pt)
+  {\fontsize{18}{18}\selectfont
+    Sistema de Diagnóstico Predictivo de Fallas en Motores Eléctricos mediante Análisis FFT y Machine Learning con Python.\par
+  }
+  \vspace{3cm}
+
+  % Datos del alumno (16 pt)
+  {\fontsize{16}{16}\selectfont
+  \textbf{Presentado por:} \par{Cabrera Mendivil Xozué}\par
+    21441024\par
+    Ing. Mecatrónica\par
+  }
+  \vspace{2cm}
+
+  %Datos de mis asesores 
+  {\fontsize{16}{16}\selectfont
+  \textbf{Asesores:}\par
+  Dr. Salvador Acosta Haro\par
+  Ing. Jose De Jesus Valenzuela\par
+  Ing. Germán Alberto Mejía Vejar\par
+  }
+   \vspace{2cm}
+
+  % Mes y año de presentación (12 pt)
+  {\fontsize{12}{12}\selectfont Diciembre de 2025\par}
+\end{titlepage}

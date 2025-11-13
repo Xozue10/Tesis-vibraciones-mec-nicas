@@ -1,0 +1,115 @@
+"Todas las máquinas eléctricas rotativas son reversibles, es decir realizan conversión de energía mecánica o viceversa. Físicamente pueden trabajar como motor o como generador, y así se clasifican desde el punto de vista energético." \cite{roldan2016}
+
+Los motores electricos son como ya se menciono el ojetivo a analizar por medio de sus vibraciones mecánicas por lo que debemos entender primero su funcionamiento para luego poder entender el como es que las fallas se relacionan directamente con la vibraciones y con que piezas lo hacen.
+
+Las maquinas sincronas son aquellos convertidores electromecánicos que giran a velocidad constante proporcional a la frecuencia del sistema eléctrico, transformando enrgía mecánica a energia eléctrica, en la forma de corriente alterna o vicevera, estas se clasifican en monofásica o polifásica, más comunmente trifásicas.
+\cite{cherta1994máquinas}
+
+\subsection{Motores de CA}
+El principio de operación de los motores de CA es fundamentalmente diferente al de DC. En lugar de un campo magnético estacionario en el estator y una corriente conmutada en el rotor, los motores de CA utilizan una corriente alterna que fluye a través de las bobinas del estator para generar un campo magnético que no solo cambia de polaridad, sino que rota físicamente. Este campo magnético giratorio es el responsable de inducir el movimiento en el rotor sin la necesidad de un conmutador mecánico, lo que les confiere una simplicidad de diseño y una durabilidad superiores.
+El campo magnético giratorio del estator induce una corriente en los conductores del rotor. Esta corriente inducida crea su propio campo magnético en el rotor, el cual es "arrastrado" por el campo magnético rotatorio del estator, provocando el giro del rotor. Para que se produzca la inducción, la velocidad del rotor debe ser ligeramente menor que la velocidad del campo magnético giratorio (conocida como velocidad de sincronismo). 
+A esta diferencia de velocidad se le llama deslizamiento (slip). Un deslizamiento mayor se asocia generalmente con una menor eficiencia.   \cite{roldan2014motores}
+\textbf{Métodos de control de velocidad}: variadores de frecuencia (VFD)
+Mientras que los motores de CC permiten un control de velocidad simple por regulación de voltaje, la velocidad de los motores de inducción está intrínsecamente ligada a la frecuencia de la alimentación. Para variar la velocidad, se necesita un dispositivo que altere la frecuencia de la energía de entrada. Aquí es donde entran en juego los    
+
+variadores de frecuencia (VFD). Estos dispositivos electrónicos son más costosos y complejos que los reguladores de voltaje de CC
+\textbf{Motores síncronos}:
+A diferencia de los motores de inducción, en un motor síncrono, la velocidad del rotor es exactamente igual a la velocidad del campo magnético del estator (la velocidad de sincronismo). Para lograr esto, el rotor debe tener su propio campo magnético, que puede ser generado por un devanado de CC alimentado externamente o por imanes permanentes.   
+
+\subsection{Motores de DC} 
+El estator de un motor de CC genera un campo magnético estacionario. La corriente eléctrica se suministra a las bobinas del rotor, las cuales se convierten en electroimanes. La interacción entre el campo magnético del estator y el del rotor genera un par que causa la rotación. Para mantener la rotación continua y evitar el punto muerto, es necesario invertir la dirección de la corriente en las bobinas del rotor cada media vuelta. Este proceso es gestionado por un componente mecánico esencial: el conmutador. Al invertir constantemente la dirección de la corriente en el rotor, se asegura que los polos magnéticos del rotor y el estator siempre se repelan, lo que genera un par constante que mantiene el giro ininterrumpido. Una de las ventajas más destacadas de los motores de CC es la simplicidad de su control de velocidad. La velocidad de un motor de CC es directamente proporcional al voltaje aplicado a sus bobinas. \cite{roldan2014motores}
+
+Los motores de CC son preferidos en aplicaciones que requieren un control de velocidad y par preciso, y un alto par de arranque. Se utilizan en sistemas de transporte, robótica, servomotores y maquinaria de precisión donde el posicionamiento exacto y el control dinámico del movimiento son esenciales. 
+
+En términos de aplicaciones, los motores de CC son preferidos para trabajos de precisión y donde el control de velocidad y par es crucial. Los variadores de CC regenerativos pueden recuperar energía durante el frenado, lo que los hace eficientes en aplicaciones como ascensores. Por su parte, los motores de CA, especialmente los asíncronos, se utilizan de manera generalizada debido a su bajo costo de fabricación, facilidad de uso y bajo mantenimiento, siendo adecuados para una amplia gama de trabajos, desde ligeros hasta pesados.
+
+Existen dos normativas internacionales predominantes en los motores: la normativa NEMA, por sus siglas en inglés para la Asociación Nacional de Fabricantes Eléctricos, y la normativa IEC, correspondiente a la Comisión Electrotécnica Internacional.
+
+\subsection{Conceptos}
+\begin{itemize}[leftmargin=*]
+\item \textbf {Principios Electromagnéticos}:
+Los fenómenos eléctricos y magnéticos causado por cargas eléctricas en reposo o movimiento, las maquinas eléctricas convierten la energía a otra forma por medio de los campos magnéticos, la corriente eléctrica es inducida por una fuerza electromotriz y el flujo de la corriente es inhibido por la resistencia (ohm). Los campos electromagnéticos son generados por corrientes que pasan a través de las bobinas, la capacidad de un circuito eléctrico de producir  flujo magnético es su fuerza magnetomotriz, su fuerza es equivalente  al número de vueltas del embobinado y la corriente, el funcionamiento de los motores se basa en la atracción y repulsión de imanes, los polos del estator son electroimanes y el rotor es excitado por una fuente de alimentación externa, los polaridad de los imanes cambia al estar inducida por la corriente alterna, lo que induce el movimiento en el rotor.
+\cite{gomez2020mantenimiento}
+\item \textbf {Ley de Faraday}:
+La Ley de Faraday postula que un cambio en el flujo magnético a través de un conductor induce una fuerza electromotriz (fem) en él, lo que a su vez puede generar una corriente eléctrica. Este principio es el núcleo de la transferencia de energía sin contacto en un motor de inducción de CA, donde el campo magnético rotatorio del estator induce corrientes en el rotor, impulsándolo. 
+\item \textbf {Ley de Amper}:
+La Ley de Ampère establece que una corriente eléctrica que fluye por un conductor genera un campo magnético a su alrededor. Este es el principio que transforma la energía eléctrica de la fuente de alimentación en el campo magnético del estator o en las bobinas del rotor, un paso esencial para la operación del motor.
+ \item \textbf {Ley de Lorentz}:
+ La Ley de Lorentz, se basa en la interacción entre los campos magnéticos del estator y las corrientes que circulan por los conductores del rotor. Cuando un conductor con corriente se sitúa dentro de un campo magnético, se genera una fuerza perpendicular tanto a la dirección de la corriente como a la del campo magnético. Si en lugar de un solo conductor se utiliza una espira, la corriente fluye en direcciones opuestas en cada lado de la espira, generando una fuerza en un sentido en un lado y en el sentido contrario en el otro. Este par de fuerzas opuestas produce un par de torsión que hace girar la espira. 
+\item \textbf{Estator}:
+El estator es el conjunto de la carcasa y el núcleo ferromagnético donde va alojada el bobinado, no obstante, rigurosamente.
+\item \textbf {Carcasa} 
+Es la pieza de acero o acero fundido con un agujero central y las patas del motor, bien atornilladas soldados o solidarias con la fundición gris, esta dispone de un agujero central donde se alojará el núcleo ferromagnético, que a su vez contendrá las bobinas que conforman el devanado estatórico que recibirá o entregará energía eléctrica.
+\item \textbf{Núcleo ferromagnético}:
+Es un conjunto de chapas, con forma de ranura y dependiendo del tipo de máquina, donde irán insertadas las bobinas que conforman el devanado del motor. Estas chapas van apiladas entre sí, hasta alcanzar la longitud precisa para el núcleo magnético.
+Rotor
+\item \textbf{Rotor}: El rotor es la parte móvil de la máquina, el rotor este compuesto de chapa magnética y del eje, el eje es el que se encuentra en los apoyos o asientos de los rodamientos o cojinetes, que han de permitir la rotación de este mismo.
+El rotor puede ser bobinado o de jaula de ardilla, cambiando de diseño según la máquina.
+\item \textbf{Entrehierro}:
+Es el espacio físico entre el diámetro menor del núcleo ferromagnético del estator y el diámetro mayor del rotor. Su importancia radica en ser el medio de acoplamiento entre las energías eléctricas y mecánicas, debido a los fenómenos electromagnéticos que se tienen lugar.
+\item \textbf{Escudos}:
+Los escudos o soportes son las partes del motor situadas a los extremos de la carcasa y sujetas a él, teniendo como función conservar el centro geométrico entre el eje y el estator y el de servir de alojamiento para los rodamientos del motor.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{IMÁGENES/Motor.png}
+    \caption{Partes de un motor, creado por Iván Gómez Suárez}
+    \label{fig:placeholder}
+\end{figure}
+\item \textbf{Caja de bornes}:
+En esta caja es donde van los cables de entrada y salida de fase, que se conectan en lo que llamamos placa de bornes o bornero, la conexión varía según la función del motor.
+
+\item \textbf{Rodamientos}
+El eje se apoya en rodamientos y en funcion a su estado tendra ausencia de vibraciones y ruido.
+\item \textbf{Ventilación}
+Para el correcto funcionamiento muchos motores mantienen una buena ventilación (ej. con hélice o ventilador) para la reducción de temperaturas para evitar daños en la mecánica y en el circuito electrico.
+\cite{gomez2020mantenimiento}
+\subsection{Fallas en los motores eléctricos}
+Las averías más frecuentes se pueden clasificar en cuatro grupos; fallos mecánicos, asimetrías rotóricas, defectos en el sistema aislante.
+Los fallos mecánicos corresponden a averías en los cojinetes, aflojamiento en elementos de sujeción del paquete magnético, desalineación de ejes, desequilibrio del rotor y regímenes anómalos de vibración. Su principal medio de diagnostico va a consistir en el análisis espectral de la vibración de la máquina. 
+Las asimetrías rotóricas se pueden definir como la rotura o agrietamiento de las barras o anillos de la jaula totórica y las modificaciones en el tamaño del entrehierro conocidas como excentricidades estáticas y dinámicas
+Los defectos del sistema aislante de motores son comunes a todas las máquinas eléctricas que empleen aislantes del mismo tipo, generalmente compuestos.
+Los fallos del paquete magnético consisten en la degradación de aislamiento que existe entre las chapas. \cite{enriquez2000libro}
+
+\begin{longtable}{p{4.2cm} p{2.2cm} p{8cm}}
+\caption{Tabla de Fallas de un Motor Eléctrico Trifásico por Vibración, elaboración propia}\\
+\toprule
+\textbf{Fallo o Defecto} & \textbf{Nivel de Peligro} & \textbf{Justificación} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{c}{\tablename\ \thetable\ -- \textit{continuación del encabezado}} \\
+\toprule
+\textbf{Fallo o Defecto} & \textbf{Nivel de Peligro} & \textbf{Justificación} \\
+\midrule
+\endhead
+
+\bottomrule
+\multicolumn{3}{r}{\textit{Continúa en la siguiente página...}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+% Nivel de Peligro Alto
+\textbf{Defectos de rodamientos} & \textbf{Alto} & Son la principal causa de fallos en motores. Un rodamiento dañado puede progresar rápidamente a una falla catastrófica del motor por sobrecalentamiento y fricción. \\
+\textbf{Barras de rotor rotas} & \textbf{Alto} & Una o más barras rotas causan picos de vibración severos y un calentamiento localizado. Si no se corrigen, pueden dañar las ranuras del rotor y las bobinas del estator. \\
+\textbf{Resonancia de la estructura} & \textbf{Alto} & Un motor que opera a una frecuencia natural experimenta una amplificación extrema de la vibración, lo que puede causar fallos estructurales y de rodamientos. \\
+\textbf{Rotor frotando contra el estator} & \textbf{Alto} & El contacto físico entre el rotor y el estator causa un daño inmediato, sobrecalentamiento y la destrucción de las bobinas. \\
+\midrule
+
+% Nivel de Peligro Medio
+\textbf{Desbalance del rotor} & \textbf{Medio} & Causa vibración a la frecuencia de rotación, aumentando la carga y el desgaste en los rodamientos y la estructura del motor. Es una de las fallas más comunes. \\
+\textbf{Desalineamiento (con carga)} & \textbf{Medio} & El desalineamiento entre el motor y la carga causa un estrés cíclico severo en el eje, rodamientos y acoplamiento, reduciendo drásticamente la vida útil del motor. \\
+\textbf{Problemas de entrehierro} & \textbf{Medio} & Una distribución no uniforme del espacio entre el estator y el rotor crea fuerzas magnéticas desiguales, lo que causa vibración a 2x la frecuencia de línea y sobrecarga en los rodamientos. \\
+\textbf{Soltura (pies de motor)} & \textbf{Medio} & Un motor con sujeción floja puede moverse, lo que causa una vibración excesiva, daños en la cimentación y una posible desalineación. \\
+\textbf{Fallos en el ventilador de enfriamiento} & \textbf{Medio} & Si la carcasa del ventilador o las aspas están desbalanceadas, causan vibración que puede transmitirse al motor. Si falla el enfriamiento, se produce un sobrecalentamiento. \\
+\textbf{Voltaje/Fase desbalanceada} & \textbf{Medio} & Provoca vibración en los motores eléctricos al generar fuerzas de campo magnético pulsantes. Con el tiempo, esto causa un sobrecalentamiento de los devanados. \\
+\midrule
+
+% Nivel de Peligro Bajo / Causas Fundamentales
+\textbf{Problemas de devanado} & \textbf{Bajo} & Las fallas en el aislamiento de los devanados del estator causan corrientes que generan calor y, en algunos casos, una vibración de alta frecuencia. Suele ser un proceso más lento. \\
+\textbf{Frecuencias de paso de polos} & \textbf{Bajo} & Son inherentes al diseño del motor. La vibración causada por estas frecuencias suele ser de baja amplitud, pero puede ser un indicador de problemas de entrehierro o devanados. \\
+\textbf{Problemas de cojinetes (Sleeve Bearings)} & \textbf{Bajo} & Los cojinetes de manguito tienen fallos distintivos como remolino de aceite o fricción. La vibración suele ser un síntoma de falta de lubricación o desgaste, lo que no siempre es una falla catastrófica inminente. \\
+\end{longtable}
+\end{itemize}
+

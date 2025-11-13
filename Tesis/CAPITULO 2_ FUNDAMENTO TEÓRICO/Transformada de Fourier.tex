@@ -1,0 +1,34 @@
+
+La utilidad de la transformada de Fourier en física e ingeniería se debe a una serie de propiedades que simplifican el análisis de sistemas y la resolución de problemas. Una de las más importantes es la propiedad de la linealidad, que establece que la transformada de una combinación lineal de funciones es la misma combinación lineal de las transformadas de cada función por separado. En esencia, consiste en la descomposición de una función compleja en una suma de sus componentes más simples: ondas sinusoidales puras, también conocidas como \textit{tonos puros} o \textit{armónicos}. La transformada revela qué frecuencias están presentes en una señal y con qué intensidad, indicando que toda función periódica puede expresarse como una suma trigonométrica de senos y cosenos del mismo periodo. \cite{gonzalez1997fourier}
+
+La transformada de Fourier (FT) de una función continua e integrable $f(t)$ se realiza en el dominio del tiempo, donde la señal se representa como una función que varía a lo largo del eje temporal. Dicha señal puede representarse en forma de un espectro, donde se muestran las amplitudes que la conforman. El trabajo fundamental de la transformada de Fourier es trasladar la representación de la función desde el dominio del tiempo al dominio de la frecuencia. \cite{caceres2007fourier}
+
+Esta dualidad constituye la base del poder de esta transformada para resolver ecuaciones diferenciales, pues simplifica el problema al trasladarlo a un dominio donde la matemática es más sencilla. La elegancia de esta herramienta radica en que las propiedades de la transformada de Fourier revelan una profunda simetría entre el dominio del tiempo y el dominio de la frecuencia.\cite{bobadilla1999fourier}
+
+La expresión discreta de la transformada de Fourier está dada por:
+
+\begin{equation}
+F\left(\frac{n}{NT}\right) = \frac{1}{N} \sum_{k=0}^{N-1} x\left(kT\right) e^{-j\frac{2\pi nk}{N}}, \qquad n=0,1,2,\dots,N-1
+\end{equation}
+
+El valor $n$ determina la frecuencia concreta que se va a analizar; por ello, para realizar el estudio de frecuencias se utiliza el rango completo de variación $n = 0,1,2,\dots,N-1$. El parámetro $N$ corresponde al número de muestras de la ventana que se va a analizar, mientras que $T$ es el periodo de muestreo, cuyo inverso es la frecuencia de muestreo $F$. La función $x(kT)$ representa la muestra tomada de la ventana, siendo $k$ el índice de cada muestra. El término $e$ representa el número complejo en coordenadas polares, donde $r$ es el módulo, expresado como:
+
+\begin{equation}
+r \ast e^{j\theta} = r\left(\cos\theta + j\sin\theta\right)
+\end{equation}
+
+De lo anterior se deduce:
+
+\begin{equation}
+e^{-j2\pi\frac{k}{N}} = \cos\left(2\pi\frac{k}{N}\right) + j\sin\left(-2\pi\frac{k}{N}\right)
+\end{equation}
+
+Puesto que la expresión depende de $k$, este número complejo describe un giro en forma circular con una velocidad angular $\theta = 2\pi n$. Además, $k/N$ representa la fracción del recorrido angular.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.50\linewidth]{IMÁGENES/Velocidad Angular.png}
+    \caption{número complejo gira en forma circular con velocidad angular (J. Bobadilla, P. Gómez  y J. Bemal)}
+    \label{fig:placeholder}
+\end{figure}
+El valor complejo puede obtenerse mediante la combinación de senos y cosenos. Esto se debe a que la sumatoria actúa como un comparador: en caso de no coincidir con la base seno-coseno, el resultado tiende a cero. El resultado final es un número complejo que indica la similitud de la señal con la frecuencia analizada.
+

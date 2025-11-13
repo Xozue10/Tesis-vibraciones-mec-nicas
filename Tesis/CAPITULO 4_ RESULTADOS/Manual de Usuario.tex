@@ -1,0 +1,152 @@
+El formato de app consta de tres principales paneles, el de la izquierda es un seleccionador de pestañas que permite desplazarte entre los diferentes apartados, el contenedor central donde se imprime el contenido esta barra siempre esta disponible para su uso, la contra esquina es el panel de control, este te permite subir documentos sin la necesidad de estar en el menu principal, así como ayudas un apartado que te da una breve explicación de lo que hace la pestaña en la que te encuentras y un registro que marca cada acción realizada por el usuario en forma de debug,
+En la pantalla principal se muestra las características del programa y dos principales botones, "Comenzar análisis" uno que permite la carga de documentos  tipo excel o cvs con los datos que previamente debieron ser extraídos por un analizador de vibraciones mecánicas como lo es un acelerometro por ejemplo, el siguiente botón "Ver documentación" permite ver este mismo documento para obtener información o este breve manual de usuario
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)//IMÁGENES/APP MENU.png}
+    \caption{MENÚ}
+    \label{fig:placeholder}
+\end{figure}
+
+La siguiente pestaña es la gestión de archivos aquí puedes ver los archivos que se han subido a la aplicación así como un buscador que facilita la búsqueda de archivos o un marcador de favorito que permite nunca perder archivos importantes, el icono de ojo permite analizar el archivo en cuestión y el bote de basura permite su eliminación.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)//IMÁGENES/Gestion de archivos.png}
+    \caption{Gestión de archivos}
+    \label{fig:placeholder}
+\end{figure}
+
+Una vez subas tu archivo y uses el "ojo" se abrirá el análisis de FFT y diagnóstico, la cuál principalmente se divide en dos, la configuración de gráficos y los resultados, el primero permite personalizar tu análisis para obtener la información que deseemos, la configuración de parámetros consiste tres divisiones principalmente, al inicio te muestra la forma en la que se toman los datos, dependiendo de la información puedes seleccionar la señal del tiempo para g, mm/s o m/s*2 en caso de que quieras otras unidades, el siguiente es un listado de check-list permitiéndote elegir que datos no quieres o quieres que sean graficados, abajo se encuentra el periodo de análisis, puede que tengas una muestra de ej. diez segundos, puedes elegir en que momento se empieza el análisis o termina, como recomendación no se de be exceder de los tres segundos de muestra, esto debido a que se suele repetir constantemente una y otra vez. 
+
+El siguiente apartado son las opciones de espectro, es básicamente un filtro usado en la interpretación de sonido o ondas, lo que permite que a la hora de graficar la FFT no se tengan picos muy altos en el inicio, recomiendo dejarlo como esta por predeterminado, muchos sensores muestran su información en dBv, por lo que puedes elegir el tipo de sensor su sensibilidad, ganancia o referencia, y limitar los limites tanto mínimos como máximos, esta configuración depende de la forma en la que se extrajo los datos, en caso de no llenar algún dato esencial, la aplicación asume datos comunes por lo que es encarecidamente recomendable llenar lo máximo posible la información solicitada.
+
+La aplicación resume en forma de semáforo ISO dividiendo en tres zonas A (Buena), B (Vigilancia), C/D (Alarma), con sus correspondientes colores de severidad, verde, amarillo y rojo, estos se difuminan y se intensifican dependiendo el estado, únicamente puede estar resaltado una zona, esta se determina principalmente por la severidad por eje (RMS velocidad) tomando en cuenta su estado global, los posibles estados de severidad mecánica de los ejes X/Y/Z recaen en; "Buena", "Satisfactoria", "Insatisfactoria", "Inaceptable", esto siguiendo la normativa ISO dada su velocidad en mm/s. Entre medias se da un balance espectral que refiere a cómo está distribuida la energía de la señal entre diferentes frecuencias, en esta se puede apreciar que se divide principalmente de tres estados al igual que el punto anterior, solo que esta se divide baja de 0-30hz, media de 30-120hz y para alta mayores a 120hz, esto es constante para todas las aplicaciones que se le hagan.
+Los parámetros de la maquina, estos son datos del motor eléctrico a analizar, igual que lo anterior por ejemplo se solicitan los rodamientos del motor, el no tener el dato te imprimirá uno genérico afectando severamente la veracidad del resultado.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)//IMÁGENES/FFT.png}
+    \caption{Análisis de fft}
+    \label{fig:placeholder}
+\end{figure}
+Cambiar el modo de análisis permite elegir el rodamiento, puedes poner la información de forma directa, o puedes pulsar el botón "Rodamientos" que abrirá una pequeña base de datos de rodamientos. Más adelante se retomara este apartado, en la misma linea se te pide los rpm a los que funciona tu motor eléctrico, si bien este te imprime ser opcional, por motivos de funcionamiento de la FFT es más importante de lo que se ve, el no poner los rpm sera interpretado como un motor genérico trifasico de 3600 rpm, si tu motor no es de este tipo los resultados que se imprimiran serán erróneos, el siguiente apartado es el de la linea eléctrica, en caso de americas normalmente se utiliza 60 hz / 120 hz, (el programa asume los dos a la vez) o en casos más específicos, normalmente europeos son utilizados 50 hz / 100 hz. Si tu motor esta conectado a un engrane puedes mencionar los dientes para que el programa lo tome en cuenta.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)//IMÁGENES/Rodamientos.png}
+    \caption{Modo asistido}
+    \label{fig:placeholder}
+\end{figure}
+
+Puedes imprimir directamente las medidas de tu rodamiento en caso de que no tengas el archivo directamente, así como sus detalles para maximizar lo acertado del resultado de predicción, y calcular los resultados o imprimirlos, donde serán mandados a otra pestaña que sera revisada más adelante.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)//IMÁGENES/Datos.png}
+    \caption{Base de datos}
+    \label{fig:placeholder}
+\end{figure}
+
+Aquí se puede seleccionar o agregar los rodamientos los cuales traen la información unicamente esencial, al igual que los archivos puedes tener tus favoritos y un buscador bastante útil.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)//IMÁGENES/Resumen ejecutivo.png}
+    \caption{Resultado}
+    \label{fig:placeholder}
+\end{figure}
+
+Llegamos al apartado del diagnostico, se te recibe con un resumen ejecutivo con primero la severidad en rms a partir de la clasificación ISO, la frecuencia que domina, y un resumen en forma de diagnostico, de ahi nos pasamos a la explicación y sugerencias, el cual nos da información como la distribución de la energía, el motivo de alarma y que puede ser el causante del problema, en la imagen se aprecian dos posibles fallos seleccionados por la similitud de falla, en caso de error es muy probable que el fallo sea el siguiente, y por ultimo nuestras gráficas de vibración mecánica, Dominio del tiempo, FFT y el espectro envolvente, en caso de no seleccionar más estos son los principales.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)/IMÁGENES/RMS.png}
+    \caption{RMS en los ejes}
+    \label{fig:placeholder}
+\end{figure}
+
+Imprimir los resultados enviara el pdf del resumen en forma de reporte para ser utilizado. Estas imágenes fueron tomadas en su desarrollo por lo que puede ser el causante de variaciones al producto final.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)//IMÁGENES/Reportes.png}
+    \caption{Generador de reportes}
+    \label{fig:placeholder}
+\end{figure}
+
+Este tiene el mismo funcionamiento de pestaña que ya se reviso antes, con la peculiaridad de mandarte a la carpeta donde fue guardado tu archivo o abrirlo directamente en otra aplicación lectora de pdf como lo es el navegador. El pdf tiene toda esta información para que sea utilizada de mejor forma.
+Una vez finalizado el análisis puedes exportar todos estos resultados, el cual puedes almacenar o utilizar con fines ejecutivos o administrativos, en este se detalla todos los resultados que tenga seleccionados anteriormente en la aplicación. Empieza con el informe, donde detalla el nombre dl archivo, fecha, periodo de prueba y la versión de la aplicación, justo debajo las RMS globales, clasificación y frecuencia dominante. Siguiendo con los apartados tenemos el resumen ejecutivo que nos permiten mostrar un semáforo del estado ISO de nuestro activo a aquellos que no entiendan mucho, continuando con el formato de la app dentro del .PDF sigue el balance espectral, como diferencia tenemos los hallazgos clave que nos indica los puntos de valor en el análisis, detalles, explicaciones, y una comparativa directa entre los dos métodos de análisis, IA contra ISO, en la siguiente parte podemos apreciar todas las gráficas resultantes del estudio junto a unas conclusiones generales del equipo y adjuntado una tabla de Charlotte.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)//IMÁGENES/Reporte.png}
+    \caption{Portada de reporte generado de forma automática}
+    \label{fig:placeholder}
+\end{figure}
+
+La aplicación también cuenta con un gráfico de análisis de órbita, cuyo funcionamiento es el siguiente: se dispone de lo que se asemeja a un mapa cartesiano, que opera por medio de coordenadas $X$ y $Y$, tal como lo haría un plano. En este caso, $X$ hace referencia a la señal del tiempo y $Y$ corresponde al espectro en el dominio de la frecuencia, combinando ambas gráficas en una sola. No obstante, deben coincidir con los Hz de la línea, los cuales están medidos por una barra que representa la amplitud.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)//IMÁGENES/Orbita.png}
+    \caption{Gráfica de orbita, Elaboración propia}
+    \label{fig:placeholder}
+\end{figure}
+
+En esta gráfica también se marcan los picos máximos, el inicio y el fin, lo que permite recabar información que de otra forma no sería posible. Por ejemplo, se puede apreciar cierto nivel de resonancia por su órbita central y el disparo hacia una órbita mucho mayor. En las gráficas aparecen indicadores en la parte superior izquierda que permiten conocer parámetros como $k$ (kappa), que indican el índice de circularidad o elipticidad de la órbita. Asimismo, $\sigma_x$ y $\sigma_y$ permiten medir la desviación estándar o dispersión entre los puntos de los ejes $X$ y $Y$, indicando qué tan abierta está la órbita en cada dirección.  
+
+Es importante resaltar que no se mide en tiempo ni en frecuencia directamente, sino dos señales en cuadratura:  
+\begin{itemize}
+    \item $X(t)$: vibración medida en el eje horizontal del rodamiento.
+    \item $Y(t)$: vibración medida en el eje vertical del rodamiento.
+\end{itemize}
+
+El punto $(X, Y)$ en cada instante representa la posición relativa del eje del rotor y, al unir todos los puntos, se forma la órbita que permite detectar fallos a través de la experiencia del usuario. Esto resulta muy parecido a la gráfica de análisis de arranque y paro, pues dependen en gran medida del conocimiento del interpretador.
+
+\subsection{Ejemplo de resonancia}
+Un caso típico de resonancia se aprecia por la subida abrupta de la gráfica, llegando a los colores cálidos en la barra de amplitud, lo cual representa la elevación del pico tras alcanzar la frecuencia natural. Este fenómeno es la resonancia.  
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)//IMÁGENES/Resonancia.png}
+    \caption{Gráfica de arranque/paro, Elaboración propia}
+    \label{fig:placeholder}
+\end{figure}
+
+Por ello, se recomienda analizar siempre las gráficas y no basarse únicamente en el diagnóstico automático arrojado por la aplicación. El análisis en dos dimensiones muchas veces no refleja el problema real. De hecho, muchos expertos mencionan que la interpretación de las vibraciones mecánicas es un 25\% técnica y un 75\% arte.  
+
+Interpretar correctamente las gráficas orbitales y de arranque/paro permite descubrir problemas que no se detectan a simple vista. Aunque la aplicación puede detectar resonancia, en algunas situaciones no lo hará, ya sea porque no se alinea con los parámetros considerados, por errores en la toma de datos, o por condiciones específicas de operación.  
+
+\subsection{Limitaciones y consideraciones}
+El modo de falla \textbf{EM06 – Resonancia estructural} funciona por medio de picos muy agudos con factor $Q$ alto y sensibilidad extrema a pequeños cambios. Por ello, no se recomienda depender ciegamente del diagnóstico automático, pues tanto esta como cualquier aplicación de este tipo tienen un nivel de error.  
+
+Este error puede reducirse alimentando el sistema con más datos y ejemplos, pero nunca se eliminará por completo, ya que la experiencia y la capacidad interpretativa de un experto siguen siendo insustituibles.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)/IMÁGENES/ML.png}
+    \caption{Menú ML}
+    \label{fig:placeholder}
+\end{figure}
+
+Este es el apartado del “\textbf{machine learning}” como dato importante, el resultado obtenido por la IA puede diferir al sistema cerrado por ISO, es de hecho la intención de este proyecto, tener una comparativa real entre estos dos apartados, abran casos en el sistema coincida con su veredicto lo cual sumara confianza al resultado y abra casos en el que sean completamente distintos, por lo que será decisión del usuario tomar el resultado que mejor le parezca, como recomendación el resultado ISO es el más confiable, esto debido a cómo es que funciona este tipo de IA, puede suceder subir datos que no comprenda provocando datos irreales, dada la limitación en muestras en motores, el entrenamiento no fue el más optimo y tiene grandes ventanas de mejora, por lo que este apartado es algo más complementario al ISO, y resalta cuando se usan en conjunto y no separados, por ello es que debajo de la predicción te muestra el estado tanto ISO como ML usando los estados de severidad ya usados en el anterior apartado en ejes.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)/IMÁGENES/Explicaciones y Sugerencias.png}
+    \caption{Resultados explicados}
+    \label{fig:placeholder}
+\end{figure}
+
+\textbf{Explicaciones y sugerencias}, este apartado es de los más importantes, pues dada la revisión te da un motivo y una acción recomendada dependiendo el problema encontrado en base a las tablas de Charlotte, este te dice la posible falla, básicamente detecta la falla automáticamente y te muestra en que fue en lo que se basó para darla.
+
+\textbf{Las gráficas de tendencias}, estas gráficas permiten tener un historial de en el análisis de un esos activo viendo cómo es que progresa paulatinamente a lo largo de los días, este registro puede realizarse a más como le convenga al encargado en mantenimiento, donde puedes etiquetar, ordenar y adjuntar notas que pueden ser importantes, como lo puede ser la coloración del aceite por mencionar alguno, esta grafica es tomada directamente la FFT en dominio ya de la frecuencia, esta es una herramienta muy útil en el mantenimiento industrial, un buen orden y registro es la diferencia entre un correcto en tiempo y forma mantenimiento y uno tardío.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)/Interfaz Tendencia.png}
+    \caption{Interfaz del menú de tendencia}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{CAPITULO 0 (PRELIMINAR)/IMÁGENES/Tendencia de ejemplo.png}
+    \caption{Gráfica de tendencia}
+    \label{fig:placeholder}
+\end{figure}
+

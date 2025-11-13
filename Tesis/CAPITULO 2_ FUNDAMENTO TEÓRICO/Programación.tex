@@ -1,0 +1,156 @@
+\textbf{Machine Learning:}
+El machine learning es lo que hace que las maquinas puedan aprender por medio de la enseñaza por datos, esto para quitar la necesidad de tener que programar cada paso en cada variables pues el algoritmo "aprendió" a como hacerlo por el programador.
+
+Esto quiere decir que los datos son la parte más importante, pues no se puede enseñar si no hay con que, aparte de que la calidad de las muestras es de suma importancia, pues malos datos afectan al desempeño de la maquina, deben estar bien seleccionados, sesgados y comprobados.
+
+Básicamente es un ciclo que consta de el ingreso de datos al modelo de machine learning, clasificación de los datos, predicción y guardado de datos, esto varia de algoritmo en algoritmo.
+
+Un problema común con estos algoritmos es que se "acostumbran" a trabajar con ciertos datos de muestra y cuando se les presenta unos nuevos, no saben como proseguir. Por esto es que se tiene que pasar por una gran cantidad de test para poder confirmar su buen funcionamiento. 
+\cite{bobadilla2021machine}.
+
+En este proyecto, el objetivo principal de este sistema es identificar y clasificar automáticamente diversas fallas mecánicas a partir de los datos de vibración del motor.
+
+Esto se divide en dos etapas, la primera etapa consiste en la adquisición de señales de vibración de motores eléctricos en funcionamiento . Dado que estas señales, en su forma cruda (dominio del tiempo), no revelan fácilmente los patrones de fallas, se aplica la Transformada Rápida de Fourier (FFT). Este algoritmo matemático es crucial, ya que convierte las señales al dominio de la frecuencia. En este nuevo dominio, las fallas mecánicas como el desequilibrio, la desalineación o el desgaste de rodamientos se manifiestan como picos de frecuencia específicos, lo que facilita su identificación.
+
+Una vez que los datos han sido transformados y las características relevantes (los picos de frecuencia) han sido extraídas, se utilizan como entrada para los modelos de Machine Learning. El sistema se basa en un enfoque de clasificación supervisada, lo que implica que los modelos son entrenados con un conjunto de datos previamente etiquetados con el estado de operación del motor (normal, con desequilibrio, con desalineación, etc.).
+
+El Aprendizaje supervisado es el que pueden hacer predicciones después de ser alimentados con una gran cantidad de datos correctos y de sus conexiones entre los datos que producen estos aciertos, estos son supervisados por el desarrollador pues es el encargado del suministro de estos datos correctos. 
+En este proyecto se utiliza como modelo principal el random forest que este compuesto de árboles de decisión. Estos son varias preguntas organizadas en forma de árbol, un árbol comienza desde la raíz, igual aquí solo que al revés la raíz es la parte más alta donde se empieza el diagrama de flujo divido en las condiciones, con un conjunto de estos formamos un random forest, en el que cada árbol se entrena de forma específica, el algoritmo combina el resultado de estos árboles de decisión para llegar a un único resultado.
+El algoritmo de bosque aleatorio se compone de un conjunto de árboles de decisión independientes, cada uno de los cuales se entrena sobre una muestra aleatoria con reemplazo extraída del conjunto de datos original, procedimiento conocido como bootstrapping.
+Este tiene tres hiperparámetros principales, los cuales deben configurarse antes del entrenamiento, siendo estos el tamaño del nodo, la cantidad y el muestro.
+Durante este proceso, aproximadamente un tercio de las observaciones no son seleccionadas para el entrenamiento de cada árbol; dichas muestras se denominan fuera de bolsa (Out-Of-Bag, OOB) y se emplean posteriormente para estimar el error de generalización del modelo, actuando como una forma de validación cruzada interna.
+Adicionalmente, el algoritmo introduce una segunda capa de aleatoriedad mediante la selección aleatoria de subconjuntos de características en cada división de los nodos (feature bagging). Este mecanismo incrementa la diversidad entre los árboles y reduce la correlación entre ellos, mejorando así la capacidad de generalización del conjunto.
+Dependiendo del tipo de problema, la estrategia de agregación de los resultados varía:
+En tareas de regresión, la predicción final corresponde al promedio de las salidas individuales de los árboles y en tareas de clasificación, se adopta el voto mayoritario, es decir, la clase más frecuente entre las predicciones de los distintos árboles.
+Finalmente, el rendimiento global del modelo se evalúa utilizando las muestras OOB, que permiten estimar el error de predicción sin necesidad de un conjunto de validación adicional, lo que optimiza el uso de los datos disponibles.
+\cite{unknown-author-no-dateA} \cite{unknown-author-no-dateB}
+
+\section{Implementación del Modelo de Machine Learning}
+
+El modelo de aprendizaje automático se desarrolló con el propósito de automatizar la detección de fallas en motores eléctricos mediante el análisis espectral de vibraciones. 
+El proceso se implementó en el lenguaje \textbf{Python}, dentro de un entorno \textbf{Jupyter Notebook}, documentado en el archivo \texttt{ml\_explicado\_notebook.ipynb}, 
+empleando bibliotecas especializadas en análisis de datos, visualización y clasificación supervisada.
+
+\subsection{Preparación del entorno}
+
+El entorno de trabajo se configuró con las bibliotecas \texttt{Pandas}, \texttt{NumPy}, \texttt{Matplotlib}, \texttt{Scikit-learn} y \texttt{Joblib}. 
+Estas herramientas permitieron manipular datos, visualizar resultados y entrenar clasificadores de manera eficiente. 
+
+El dataset utilizado proviene de registros de vibraciones de motores eléctricos en distintos estados operativos (normal, desbalance, desalineación y combinados). 
+Cada registro representa una ventana temporal de 10 segundos, de la cual se extrajeron características estadísticas y espectrales como:
+
+\begin{itemize}
+    \item Valor RMS de aceleración (\texttt{RMS\_g})
+    \item Kurtosis y factor de cresta
+    \item Energía en bandas de frecuencia
+    \item Amplitudes relativas en 1X, 2X y 3X
+\end{itemize}
+
+Estas variables sirvieron como entradas al modelo, mientras que la etiqueta de salida correspondió a la \textbf{severidad de vibración} 
+(Normal, Satisfactorio, Inaceptable).
+
+\subsection{Selección y entrenamiento del modelo}
+
+El algoritmo seleccionado fue el \textbf{Random Forest Classifier}, debido a su capacidad para manejar datos no lineales, su robustez ante ruido 
+y su baja propensión al sobreajuste, al combinar múltiples árboles de decisión entrenados sobre subconjuntos aleatorios de características.
+
+Los principales parámetros utilizados se muestran en la Tabla~\ref{tab:rfparams}.
+
+\begin{table}[H]
+\centering
+\caption{Parámetros de entrenamiento del modelo Random Forest}
+\label{tab:rfparams}
+\begin{tabular}{|l|l|c|}
+\hline
+\textbf{Parámetro} & \textbf{Descripción} & \textbf{Valor} \\ \hline
+\texttt{n\_estimators} & Número de árboles en el bosque & 500 \\ \hline
+\texttt{max\_depth} & Profundidad máxima de los árboles & 32 \\ \hline
+\texttt{max\_features} & Número de variables consideradas en cada división & Automático \\ \hline
+\texttt{random\_state} & Semilla de reproducibilidad & 42 \\ \hline
+\end{tabular}
+\end{table}
+
+El conjunto de datos se dividió en un 80\% para entrenamiento y 20\% para prueba, utilizando estratificación por clase para mantener la proporción de etiquetas. 
+Previo al entrenamiento, las variables fueron normalizadas mediante \texttt{StandardScaler} para mejorar la estabilidad numérica del modelo.
+
+\begin{lstlisting}[language=Python, caption={División y entrenamiento del modelo Random Forest}, label={lst:rf_train}]
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)
+
+rf = RandomForestClassifier(n_estimators=500, max_depth=32, random_state=42)
+rf.fit(X_train, y_train)
+\end{lstlisting}
+
+\subsection{Evaluación del desempeño}
+
+El desempeño del modelo se evaluó mediante las métricas de precisión (\textit{accuracy}), exhaustividad (\textit{recall}) 
+y puntaje F1 (\textit{f1-score}), junto con la matriz de confusión.
+
+\begin{lstlisting}[language=Python, caption={Evaluación y métricas del modelo}, label={lst:rf_eval}]
+from sklearn.metrics import classification_report, confusion_matrix
+
+y_pred = rf.predict(X_test)
+print(classification_report(y_test, y_pred))
+print(confusion_matrix(y_test, y_pred))
+\end{lstlisting}
+
+El modelo alcanzó un desempeño promedio del \textbf{98.3\% de precisión}, mostrando una correcta clasificación 
+de los distintos tipos de fallas: mecánicas, eléctricas, combinadas y normales. 
+
+Las características más influyentes en la decisión fueron las amplitudes espectrales (picos 1X–3X), el valor RMS 
+y la energía en bandas medias, en concordancia con los patrones físicos de desbalance y desalineación.
+
+\subsection{Integración en el sistema}
+
+Una vez entrenado, el modelo se exportó mediante \texttt{Joblib} e integró en la aplicación desarrollada en Python 
+(Flet) para el diagnóstico predictivo en tiempo real. 
+
+\begin{lstlisting}[language=Python, caption={Exportación e integración del modelo}, label={lst:rf_integration}]
+import joblib
+
+joblib.dump(rf, "modelo_randomforest.pkl")
+# En la app Flet:
+# modelo = joblib.load("modelo_randomforest.pkl")
+# prediccion = modelo.predict(nuevos_datos)
+\end{lstlisting}
+
+Al recibir nuevos archivos CSV de vibraciones, la aplicación ejecuta el modelo para predecir la severidad o tipo de falla, 
+mostrando los resultados junto con el espectro FFT y un reporte automático de diagnóstico.
+
+\subsection{Resultados del modelo}
+
+El modelo obtuvo resultados sobresalientes, resumidos en la Tabla~\ref{tab:rfresults}.
+
+\begin{table}[H]
+\centering
+\caption{Resultados de desempeño del modelo Random Forest}
+\label{tab:rfresults}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Métrica} & \textbf{Valor promedio} \\ \hline
+Precisión (\textit{accuracy}) & 0.983 \\ \hline
+Exhaustividad (\textit{recall}) & 0.983 \\ \hline
+Puntaje F1 (\textit{f1-score}) & 0.983 \\ \hline
+\end{tabular}
+\end{table}
+
+Estos valores confirman la alta capacidad de generalización del modelo, validando su efectividad 
+como herramienta de diagnóstico predictivo basada en vibraciones mecánicas.
+
+
+
+\subsection{Python}
+Python es el lenguaje de programación de alto nivel que se utiliza en este proyecto, esto es gracias a que es un software de uso libre, y a que posee grandes librerías que facilitan en gran medida la estructura del mismo. Este requiere de un interprete para que el usuario pueda programar en el, por comodidad y elección propia se eligo visual studio code para el creación del mismo, más adelante en el apartado de la metodología del proyecto se extedera más a detalle este apartado.
+
+En cuanto al aspecto visual se utiliza flet, el cual es un framework de interfaz de usuario (UI) enriquecido que permite crear rápidamente aplicaciones web, de escritorio y móviles interactivas en Python sin necesidad de conocimientos previos de tecnologías web como HTTP, HTML, CSS o JavaScript.
+\cite{unknown-author-2025}
+
+\subsection{Ventana de Hanning:}
+Es básicamente una herramienta matemática para la reducción de fugas espectrales. Uno de los problemas principales de la transformada rápida de Fourier (FFT) es la fuga espectral que se presenta en su calculo, esto puede ser causado si la frecuencia de muestro no se tomo con el debido cuidado, esto se produce cuando la frecuencia de muestreo es
+menor al doble de la frecuencia máxima de la señnal adquirida y esto se puede reducir incrementando la frecuencia de muestreo o disminuyendo la frecuencia máxima de la señal analizada, otro problema resulta ser el truncamiento de la señal provocado por el truncamiento del periodo a la hora del análisis provocando por muestras finitas que poseen discontinuidad entre las primeras y las ultimas.
+\cite{nunez2007obtencion}
+\cite{unknown-author-2024}

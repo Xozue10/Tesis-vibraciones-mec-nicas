@@ -1,0 +1,19 @@
+\section{Tipo y diseño de investigación:}
+La investigación será de tipo cuantitativo y experimental, ya que se medirán señales de vibración en motores eléctricos aplicando la transformada rápida de Fourier (FFT). Este enfoque permite una construcción sistemática y validación del sistema en etapas bien definidas, desde la recolección de datos hasta la implementación y pruebas tanto de la FFT como del Machine Learning.
+\subsection{Población y muestra:}
+La población estará conformada por motores eléctricos industriales. La muestra se tomará de una planta termoeléctrica de ciclo combinado, donde los motores se encuentran bajo un riguroso mantenimiento. Esto permitirá disponer tanto de motores en condiciones prácticamente perfectas como de maquinaria con defectos conocidos, lo cual dará mayor precisión y confiabilidad a los resultados.
+\subsection{Recolección de datos:}
+El primer paso consiste en la extracción y recolección de datos. Estos incluyen señales de vibración y propiedades del equipo, proporcionados por el personal de planta en activos de diferentes tamaños (chicos, medianos y grandes). Con esta información se abordará el análisis de posibles fallas, entre ellas desbalance, desalineación o daños en rodamientos.
+Las vibraciones se obtendrán mediante acelerómetros colocados en puntos críticos de los motores. Dichos sensores capturan las vibraciones en el dominio del tiempo y generan señales que posteriormente serán utilizadas para el análisis.
+\subsection{Preprocesamiento de señales:}
+Las señales crudas obtenidas a menudo contienen ruido o información no relevante. Por ello, será necesario un proceso de preprocesamiento, que se dividirá en dos partes principales:
+1.	Filtrado digital, para eliminar interferencias no relacionadas con el funcionamiento del motor.
+2.	Segmentación, dividiendo las señales largas y continuas en ventanas de tiempo más pequeñas, lo que facilita el análisis y reduce la complejidad computacional.
+\subsection{Instrumentos de medición y software:}
+El instrumento principal de análisis será este mismo proyecto, basado en la FFT implementada en Python, utilizando librerías de procesamiento de señales y visualización gráfica. La FFT permite transformar las señales del dominio del tiempo al dominio de la frecuencia, analizando frecuencias y amplitudes relevantes.
+De manera adicional, se integrarán técnicas de Machine Learning para automatizar la clasificación de fallas y mejorar la precisión de los diagnósticos.
+\subsection{Procedimiento experimental:}
+Para la obtención de datos, se prepararán los motores calibrando previamente los sensores y asegurando su colocación en puntos clave. Se realizarán registros en condiciones normales para obtener una referencia del comportamiento del activo.
+Con la suficiente cantidad de datos, se identificarán también las fallas específicas y su representación en el dominio de la frecuencia una vez aplicada la FFT. Antes de esta transformación, se aplicará la ventana de Hanning, que ayuda a reducir la fuga espectral y suavizar la señal.
+La FFT estudiará el espectro de vibraciones, cuyos resultados se compararán con las bases de datos de fallas conocidas. Todo el proceso será ejecutado en Python, generando representaciones gráficas del espectro de frecuencia y reportes del estado aproximado de cada motor.
+

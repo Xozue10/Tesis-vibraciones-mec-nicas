@@ -1,0 +1,107 @@
+\section{Transformada Rápida de Fourier (FFT)}
+
+La Transformada Rápida de Fourier (FFT) es básicamente un algoritmo que facilita el cálculo de la Transformada Discreta de Fourier (DFT). No solo la hace más rápida, sino que también permite un mejor manejo en un ambiente de software. El algoritmo de Cooley–Tukey logra esto cambiando el orden de $N^2$ a $\log_2 N$, lo que da como resultado una gran reducción de tiempo a la hora de calcular, permitiendo su uso en tiempo real y en grandes conjuntos de datos. 
+\cite{bobadilla1999fourier},\cite{moreland2003fft}
+
+\subsection{Definición de la DFT}
+
+La DFT se define como:
+
+\begin{equation}
+x[k] = \sum_{n=0}^{N-1} x[n] \, e^{-j \frac{2\pi}{N}kn}, 
+\qquad k = 0,1,\ldots,N-1
+\end{equation}
+
+La FFT puede resumirse como una factorización de la DFT, dando la posibilidad de manejar una mayor cantidad de datos. En resumen:
+
+\begin{itemize}
+    \item La Transformada de Fourier (FT) es el concepto matemático general.
+    \item La Transformada Discreta de Fourier (DFT) es su versión para señales muestreadas y de duración finita.
+    \item La Transformada Rápida de Fourier (FFT) no es una nueva transformada, sino un algoritmo altamente eficiente diseñado para calcular la DFT.
+\end{itemize}
+
+\subsection{Idea del algoritmo}
+
+La FFT se creó para evitar los cuellos de botella generados por la gran cantidad de información que requiere ser procesada por la DFT. En la época, simplemente era demasiado para las GPU y CPU disponibles, por lo que se desarrolló un algoritmo capaz de dividir el problema en partes más pequeñas, aplicando la estrategia de ``divide y vencerás''. 
+
+El algoritmo divide las muestras en pares e impares $(N/2)$, creando problemas mucho más fáciles y rápidos de resolver:
+
+\begin{equation}
+X[k] = \sum_{n=0}^{N/2-1} x_e[n] W_{N/2}^{nk} 
++ W_N^k \sum_{n=0}^{N/2-1} x_o[n] W_{N/2}^{nk}
+\end{equation}
+
+donde definimos el factor twiddle:
+
+\begin{equation}
+W_N = e^{-j \frac{2\pi}{N}}
+\end{equation}
+
+y se cumple la relación:
+
+\begin{equation}
+W_N^2 = e^{-j\frac{4\pi}{N}} = e^{-j\frac{2\pi}{N/2}} = W_{N/2}
+\end{equation}
+
+\subsection{Reordenamiento y diagrama de mariposa}
+
+Una vez calculados los valores, es necesario reordenar los bits para que coincidan correctamente. Este paso es fundamental en el algoritmo de radix-2 y da lugar al famoso \textit{diagrama de mariposa} (\textit{butterfly diagram}). 
+
+\begin{table}[ht]
+\centering
+\caption{Ejemplo de reordenamiento de bits para $N=8$}
+\begin{tabular}{c c c c}
+\hline
+Índice original & Binario & Invertido & Nuevo índice \\
+\hline
+0 & 000 & 000 & 0 \\
+1 & 001 & 100 & 4 \\
+2 & 010 & 010 & 2 \\
+3 & 011 & 110 & 6 \\
+4 & 100 & 001 & 1 \\
+5 & 101 & 101 & 5 \\
+6 & 110 & 011 & 3 \\
+7 & 111 & 111 & 7 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Comparación de complejidad}
+
+\begin{table}[ht]
+\centering
+\caption{Comparación de operaciones entre DFT y FFT}
+\begin{tabular}{c c c}
+\hline
+$N$ (Tamaño de la señal) & Operaciones DFT $O(N^2)$ & Operaciones FFT $O(N \log_2 N)$ \\
+\hline
+1,024      & $\approx 1.05 \times 10^6$ & $\approx 1.02 \times 10^4$ \\
+65,536     & $\approx 4.3 \times 10^9$ & $\approx 1.05 \times 10^6$ \\
+1,048,576  & $\approx 1.1 \times 10^{12}$ & $\approx 2.1 \times 10^7$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Como se observa en la tabla, la diferencia de rendimiento es notoria. Problemas que antes requerían días o incluso años de cálculo manual ahora se ejecutan en milisegundos. 
+
+\subsection{Factores twiddle}
+
+La sinergia entre el diagrama de mariposa y los factores \textit{twiddle} ($W_N^k$) es la verdadera clave de la eficiencia de la FFT. Estos factores son coeficientes complejos (raíces de la unidad) que se multiplican por los datos intermedios para combinarlos de manera apropiada en cada etapa. El algoritmo está diseñado para explotar las simetrías y redundancias, reutilizando cálculos intermedios y eliminando operaciones innecesarias, lo que permite la reducción de la complejidad.
+
+\subsection{Diagrama de flujo}
+
+Diagrama de flujo de señal para la FFT ($N=4$) tomado de: 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{IMÁGENES/Diagrama de flujo.png}
+    \caption{Diagrama de flujo creado por Michael Joel Spilsbury y Armando Euceda}
+    \label{fig:placeholder}
+\end{figure}
+\begin{quote}
+Vista de Transformada Rápida de Fourier. (s. f.). Recuperado de \url{https://camjol.info/index.php/fisica/article/view/8276/8495}
+\end{quote}
+
+El diagrama de flujo de señal se interpreta como sigue:  
+a cada nodo entran dos líneas representando trayectorias de transmisión desde los nodos previos. Una trayectoria transmite una cantidad desde un nodo en un arreglo, multiplicándola por el factor twiddle correspondiente. Si el factor es $1$, no aparece dibujado en la línea.
+\cite{spilsbury2016fft}

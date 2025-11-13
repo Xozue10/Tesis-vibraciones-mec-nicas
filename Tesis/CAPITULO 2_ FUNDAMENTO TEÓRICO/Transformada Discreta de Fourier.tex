@@ -1,0 +1,74 @@
+La transformada de Fourier rápida (FFT) es el enfoque principal de este proyecto, pero antes debemos tener conocimientos previos de la transformada de Fourier discreta (DFT), ya que la FFT es un algoritmo que calcula a la transformada de Fourier discreta. Esta nos permite transformar una secuencia de duración finita de números en otra secuencia de duración finita pero ahora en el dominio transformado, es decir, un cambio de coordenadas en $\mathbb{C}^N$ entre dos bases especiales.  \cite{roberts_dft}, \cite{cobo2019dft}
+
+La DFT se define como:
+
+\begin{equation}
+X[k] = \sum_{n=0}^{N-1} x[n] \, e^{-j\frac{2\pi}{N}kn}, 
+\qquad k = 0,1,2,\dots,N-1
+\end{equation}
+
+La transformada de Fourier discreta cuenta con una secuencia $x[n]$ de longitud finita, lo que significa que $x[n] = 0$ fuera de dicho rango, con lo cual se representa un vector $f \in \mathbb{C}^N$.  \cite{soria_dft}
+
+Las señales discretas pueden representarse mediante un vector de tamaño $N$,  
+
+\begin{equation}
+f = \{f_0, f_1, f_2, f_3, \dots, f_{N-1}\},
+\end{equation}
+
+Que se interpreta como una función:
+
+\begin{equation}
+f : \{0,1,2,\dots,N-1\} \longrightarrow \mathbb{C}, \quad f_k = f(k), \ \ k=0,\dots,N-1.
+\end{equation}
+
+Podemos organizar las muestras en un vector columna de dimensiones $N \times 1$:
+
+\begin{equation}
+X =
+\begin{bmatrix}
+X[0] \\
+X[1] \\
+X[2] \\
+\vdots \\
+X[N-1]
+\end{bmatrix}, 
+\qquad
+x =
+\begin{bmatrix}
+x[0] \\
+x[1] \\
+x[2] \\
+\vdots \\
+x[N-1]
+\end{bmatrix}
+\end{equation}
+
+Definimos la matriz de la DFT de tamaño $N \times N$ como:
+
+\begin{equation}
+F =
+\begin{bmatrix}
+1 & 1 & 1 & \cdots & 1 \\
+1 & W_N^1 & W_N^2 & \cdots & W_N^{N-1} \\
+1 & W_N^2 & W_N^4 & \cdots & W_N^{2(N-1)} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+1 & W_N^{N-1} & W_N^{2(N-1)} & \cdots & W_N^{(N-1)(N-1)}
+\end{bmatrix}
+\end{equation}
+
+Donde $W_N = e^{-j\frac{2\pi}{N}}$ es la raíz $N$-ésima de la unidad en el plano complejo. \cite{martinez2018fft}  
+
+La inversa de la matriz $F$ cumple:
+
+\begin{equation}
+F^{-1} = \frac{1}{N} F^{*}, \qquad F F^{*} = N I,
+\end{equation}
+
+Donde $I$ es la matriz identidad y $F^{*}$ indica el conjugado hermítico. Con esto, la DFT puede escribirse directamente como:
+
+\begin{equation}
+X = F x
+\end{equation}
+
+
+

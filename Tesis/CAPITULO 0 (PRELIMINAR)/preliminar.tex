@@ -1,0 +1,359 @@
+% preliminar.tex
+% Borrador – Versión 1 
+% Lineamientos TecNM: márgenes, tipografías, interlineado, sangría, paginación,
+% Compilar con: pdfLaTeX (dos pasadas)
+%===============================================================================
+
+\documentclass[12pt]{report} %REPORT ES MAS ACORDE A TESIS
+
+% ==== Mejoras de formato (control de imágenes + modo oscuro + listings) ====
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Figuras y floats ---
+\usepackage{graphicx}
+\graphicspath{{figuras/}{img/}{images/}}
+\usepackage{float}        % [H]
+\usepackage{placeins}     % \FloatBarrier
+\usepackage{subcaption}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{dblfloatfix}
+
+% --- Hipervínculos ---
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=teal,
+  urlcolor=magenta,
+  pdftitle={Tesis},
+  pdfauthor={Autor}
+}
+
+% =====================
+%  MODO OSCURO (toggle)
+% =====================
+\newif\ifdarkmode
+\darkmodefalse          % << Cambia a \darkmodefalse para modo claro
+
+\usepackage[dvipsnames, table]{xcolor}
+
+\ifdarkmode
+  \definecolor{bg}{HTML}{0B0F14}
+  \definecolor{fg}{HTML}{E6E6E6}
+  \definecolor{muted}{HTML}{9AA4AF}
+  \definecolor{primary}{HTML}{6EA8FE}
+  \definecolor{accent}{HTML}{7EE787}
+  \definecolor{warning}{HTML}{FFB454}
+  \definecolor{linkc}{HTML}{7AA2F7}
+  \pagecolor{bg}
+  \color{fg}
+  \hypersetup{linkcolor=primary, citecolor=accent, urlcolor=linkc}
+  \captionsetup{labelfont={color=accent,bf},textfont={color=fg},
+               font=small,justification=raggedright,singlelinecheck=false}
+  \rowcolors{2}{black!10}{black!5}
+\else
+  \definecolor{bg}{HTML}{FFFFFF}
+  \definecolor{fg}{HTML}{111111}
+  \definecolor{muted}{HTML}{5C6773}
+  \definecolor{primary}{HTML}{204ECF}
+  \definecolor{accent}{HTML}{0A7A4B}
+  \definecolor{warning}{HTML}{B35C00}
+  \definecolor{linkc}{HTML}{204ECF}
+  \captionsetup{labelfont={color=primary,bf},textfont={color=fg},
+               font=small,justification=raggedright,singlelinecheck=false}
+\fi
+
+% =====================
+%  LISTINGS (Python)
+% =====================
+\usepackage{listings}
+\definecolor{codebg}{HTML}{0F141A}
+\definecolor{codeframe}{HTML}{1F2933}
+\definecolor{codekw}{HTML}{7AA2F7}
+\definecolor{codeid}{HTML}{A5D6FF}
+\definecolor{codecm}{HTML}{8B949E}
+\definecolor{codestr}{HTML}{A6E3A1}
+\definecolor{codenum}{HTML}{9AA4AF}
+
+\lstdefinestyle{py-dark}{
+  language=Python,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{fg},
+  keywordstyle=\bfseries\color{codekw},
+  identifierstyle=\color{codeid},
+  commentstyle=\itshape\color{codecm},
+  stringstyle=\color{codestr},
+  numberstyle=\tiny\color{codenum},
+  numbers=left,
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{codeframe},
+  frameround=tttt,
+  tabsize=2,
+  breaklines=true,
+  showstringspaces=false,
+  captionpos=b
+}
+\lstset{style=py-dark}
+
+% =====================
+%  FIGURAS – macros
+% =====================
+\newcommand{\fig}[4]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#2\linewidth]{#1}
+    \caption{#3}
+    \label{fig:#4}
+  \end{figure}%
+}
+
+% =====================
+%  Barrera automática antes de cada \section
+%  (evita que las figuras se "cuelen" a la siguiente)
+% =====================
+\usepackage{etoolbox}
+\pretocmd{\section}{\FloatBarrier}{}{} % inserta \FloatBarrier antes de cada sección
+
+% =====================
+%  Encabezados/pies
+% =====================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ===== Fin del bloque de mejoras =====
+
+
+%----------------------------------------
+% 1) Codificación y Localización
+%----------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{minted}
+% --- Configuración para mostrar código Python ---
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Colores para el código
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{pythonstyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    language=Python
+}
+
+\lstset{style=pythonstyle}
+
+
+
+%----------------------------------------
+% 2) Márgenes Oficiales
+%----------------------------------------
+\usepackage[left=3cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+
+\usepackage[utf8]{inputenc} % Para que reconozca los caracteres especiales
+\usepackage{longtable} % Paquete para tablas que ocupan varias páginas
+\usepackage{array} % Paquete para el formato de columnas avanzado
+\usepackage{booktabs} % Opcional, para líneas horizontales de mayor calidad
+
+%----------------------------------------
+% 3) Tipografías
+%----------------------------------------
+\usepackage{mathptmx}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\rmdefault}
+
+%----------------------------------------
+% 4) Interlineado y Sangría
+%----------------------------------------
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.25em}
+
+%----------------------------------------
+% 5) Listados
+%----------------------------------------
+\usepackage{enumitem}
+
+%----------------------------------------
+% 6) Formato de Títulos
+%----------------------------------------
+\usepackage{titlesec}
+  \titleformat{\section}{\bfseries\Large\uppercase}{\thesection.}{1em}{}
+  \titlespacing*{\section}{0pt}{12pt}{6pt}
+  \titleformat{\subsection}{\bfseries\normalsize}{\thesubsection}{1em}{}
+  \titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+%----------------------------------------
+% 7) Hipervínculos
+%----------------------------------------
+\usepackage[hidelinks]{hyperref}
+
+%----------------------------------------
+% 8) Encabezados y Pies
+%----------------------------------------
+\usepackage{fancyhdr}
+  \pagestyle{fancy}
+  \fancyhf{}
+  \fancyfoot[R]{\thepage}
+
+%----------------------------------------
+% 9) Tablas y Cronograma
+%----------------------------------------
+% Para \uline (subrayado continuo incluso con quiebres de línea)
+\usepackage[normalem]{ulem}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{pifont}
+  \newcommand{\cmark}{\ding{51}}
+
+% Para rotar la página del cronograma
+\usepackage{pdflscape}
+
+%----------------------------------------
+% 10) Varios
+%----------------------------------------
+\usepackage{graphicx}
+\usepackage{svg}
+\usepackage{float}
+
+
+%===============================================================================
+% Inicio del documento
+%===============================================================================
+\begin{document}
+
+%----------------------------------------
+% Sección 0: Portada
+%----------------------------------------
+\input{CAPITULO 0 (PRELIMINAR)/portada}
+
+%----------------------------------------
+% Índice automático
+%----------------------------------------
+\tableofcontents
+\newpage
+
+%----------------------------------------
+% 1) Nombre del Proyecto
+%----------------------------------------
+\section{Hoja de Autorización} % NORMALMENTE NO SE ENUMERA LA SECCIÓN 
+\noindent\input{hoja de autorización}
+%----------------------------------------
+% 1.1) Resumen
+%----------------------------------------
+\section{Resumen} % NORMALMENTE NO SE ENUMERA LA SECCIÓN 
+\noindent\input{Resumen}
+\section{Antecedentes}
+    \noindent\input{CAPITULO 0 (PRELIMINAR)/Antecedentes}
+\chapter{Capitulo 1 (Introducción)} % UTILIZA CHAPTER PARA CAPÍTULOS
+\noindent\input{CAPITULO 1 (INTRODUCCIÓN)/Capitulo 1 (Introducción)}
+%--- Subsección 1.1 ---
+    \section{Planteamiento del problema}
+    \noindent\input{CAPITULO 1 (INTRODUCCIÓN)/Planteamiento del problema }
+    \section{Objetivo General}
+    \noindent\input{CAPITULO 1 (INTRODUCCIÓN)/Objetivo General}
+     \section{Justificación}
+    \noindent\input{CAPITULO 1 (INTRODUCCIÓN)/Justificación}
+   \section{Alcance}
+    \noindent\input{CAPITULO 1 (INTRODUCCIÓN)/Alcance}
+
+  \chapter{Capítulo 2: Fundamento Teórico}
+\noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Capítulo 2_ FUNDAMENTO TEÓRICO}
+%--- Subsección 2.1 ---
+  \section{Mantenimiento}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Mantenimiento}
+    \subsection{Mantenimiento Preventivo}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Mantenimiento preventivo}
+    \subsection{Mantenimiento Predictivo}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Mantenimiento predictivo}
+    
+        \section{Fallas que provocan vibración}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Fuentes y Tipos de Vibración}
+      \subsection{Tipos de Vibraciones}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Tipos de vibración}
+     \subsection{Fuentes de vibraciones}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Fallas por vibración}
+         \subsection{Instrumentos de Medición}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Instrumentos para la medición de vibraciones mecánicas}
+         \subsection{Severidad Mecánica}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Severidad en maquinas rotatorias}
+    \subsection{Sentidos Humanos}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Sentidos humanos}
+    \subsection{Efecto de la vibración en seres Humanos}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Efectos de la vibración en el ser humano}
+      \section{Transformada de Fourier}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Transformada de Fourier}
+    \subsection{Transformada de Fourier Discreta (DFT)}
+\noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Transformada Discreta de Fourier}
+\section{Tablas de Charlotte}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Tablas de charlotte}
+\section{Programación}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Programación}
+    \subsection{Forma de Ondas}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Forma de onda}
+   \section{Motores Eléctricos}
+    \noindent\input{CAPITULO 2_ FUNDAMENTO TEÓRICO/Motores Electricos}
+
+
+
+     \chapter{Capítulo 3: Metodología}
+\noindent\input{CAPITULO 3_ METODOLOGIA/METODOS}
+
+\chapter{Capítulo 4: Resultados}
+\noindent\input{CAPITULO 4_ RESULTADOS/Resultados}
+\section{Manual de Usuario}
+    \noindent\input{CAPITULO 4_ RESULTADOS/Manual de Usuario}
+
+\chapter{Capítulo 5: Pruebas}
+\noindent\input{CAPITULO 5_Pruebas/Test}
+\chapter{Capítulo 6: Definiciones}
+\noindent\input{Definiciones}
+
+
+%----------------------------------------
+% 9) Anexos
+%----------------------------------------
+\section{Bibliografía}
+\bibliographystyle{apalike} % Estilo de bibliografía tipo APA
+\bibliography{referencias}  % Llama a tu archivo "referencias.bib"
+%\section{Codigo del programa}
+%\noindent\input{Codigo del programa}
+\end{document}
+

@@ -1,0 +1,107 @@
+Las Tablas de Charlotte, desarrolladas por \textit{Technical Associates of Charlotte, Inc.}, se han consolidado como un recurso didáctico y práctico de gran valor. Estas cartas ilustradas recopilan los espectros característicos asociados a los principales modos de falla mecánica, indicando la presencia de armónicas, subarmónicas y componentes específicas en función de la velocidad de rotación de la máquina. Adicionalmente, incluyen criterios de severidad vibracional basados en normativas internacionales, lo cual permite no solo reconocer el tipo de defecto, sino también estimar su gravedad y el riesgo operativo que representa \cite{technicalassociates_diagnostic}.  
+
+Existen más apartados de las Tablas de Charlotte que abarcan muchos más problemas; sin embargo, nos enfocaremos únicamente en las que tienen uso en este proyecto. Estas tienen gran importancia, pues permiten categorizar e identificar los fallos o problemas que arroja la interpretación del programa.  \cite{technicalassociates_severity}
+
+\subsection{Desbalance estático}
+El desbalance estático muestra fases iguales y estables, es decir, fijas o sin fluctuaciones. La amplitud debida al desbalance sube en relación con el cuadrado de la RPM (debajo de la primera velocidad crítica del rotor). Un incremento de RPM de tres veces equivale a una vibración nueve veces más alta. La cresta en $1\times$RPM siempre estará presente y por lo general dominará el espectro. Puede corregirse al colocar pesas de corrección de equilibrio en un solo plano lineal con el centro de gravedad, a lo largo del rotor. Diferencia de fase entre las horizontales OB e IB $\pm 30^{\circ}$.
+
+\subsection{Desbalance de par o cupla}
+El desbalance de tipo par de fuerzas genera un movimiento fuera de la fase $180^{\circ}$ de un mismo eje. $1\times$RPM siempre está presente y por lo general domina el espectro. La amplitud varía con el cuadrado de la velocidad debajo de la primera velocidad crítica. Puede causar vibración axial y radial. Su corrección requiere colocar pesas en al menos 2 planos. Diferencia de fase $\approx 180^{\circ}$ entre OB e IB, y $\approx 90^{\circ}$ entre horizontales y verticales.
+
+\subsection{Desbalance dinámico}
+Es la combinación del desbalance estático y de par de fuerzas. $1\times$RPM domina el espectro. Requiere corrección en dos planos. La diferencia de fase radial entre apoyos puede abarcar de $0^{\circ}$ a $180^{\circ}$. Las fases horizontales serán similares a las verticales ($\pm 30^{\circ}$).
+
+\subsection{Desbalance de rotor en voladizo}
+Causa altos niveles en $1\times$RPM en direcciones axial y radial. Lecturas axiales tienden a estar en fase, mientras que las radiales pueden ser inestables. Requiere corrección en dos planos.
+
+\subsection{Rotor excéntrico}
+La excentricidad ocurre cuando el centro de rotación está fuera de la línea de centro geométrica. La vibración principal aparece en $1\times$RPM. El balanceo reduce la vibración en una dirección radial, pero puede incrementarla en otra, dependiendo de la excentricidad.
+
+\subsection{Eje doblado}
+Genera vibraciones axiales con desfases de $\approx 180^{\circ}$. Predomina en $1\times$ si la flexión está cerca del centro, o en $2\times$ si está cerca del acoplamiento. Puede confirmarse con un indicador de dial.
+
+\subsection{Desalineamiento angular}
+Vibración axial alta, $180^{\circ}$ fuera de fase entre lados del acople. Presenta $1\times$, $2\times$ o $3\times$RPM. Puede generar armónicos múltiples, sin elevar el piso del espectro.
+
+\subsection{Desalineamiento paralelo}
+Se caracteriza por vibración radial alta, cercana a $180^{\circ}$ fuera de fase en lecturas radiales de ambos lados. Frecuentemente $2\times > 1\times$. Este puede generar armónicos altos (4–8$\times$). No eleva el piso de ruido.
+
+\subsection{Rodamiento inclinado sobre el eje}
+Este genera vibración axial considerable, con cambios de fase de $\approx 180^{\circ}$. El balanceo o alineación no corrigen este problema; se requiere de una reinstalación del rodamiento completo.
+
+\subsection{Resonancia}
+Ocurre cuando una frecuencia forzada coincide con una frecuencia natural, amplificando las amplitudes. Produce cambios bruscos de fase ($90^{\circ}$ en resonancia y hasta $180^{\circ}$ al atravesarla). Generalmente requiere modificar la rigidez o masa del sistema \cite{ISO10816-3, ISO20816-1}.
+
+\subsection{Soltura mecánica}
+la soltura mecánica se clasifica principalmente en tres tipos que van desde el tipo A, B al C, estos dependiendo el tipo de soltura mecánica que sea, sirviendo como una pequeña tabla de severidad:
+\begin{itemize}
+    \item Tipo A: debilidad estructural, pie de máquina o cimentación.
+    \item Tipo B: pernos sueltos, fisuras en bastidor o pedestal.
+    \item Tipo C: ajustes inadecuados, holgura en rodamientos, ejes flojos, etc. Produce truncamiento de la onda y ruido elevado.
+\end{itemize}
+
+\subsection{Roce del rotor}
+Ocurre cuando componentes giratorios rozan con fijos. Genera armónicos, subarmónicos y posibles resonancias. Puede ser grave y de corta duración.
+
+\subsection{Cojinetes}
+\textbf{Desgaste:} presencia de armónicos de velocidad de funcionamiento.  
+\textbf{Remolino de aceite:} ocurre a 0.4–0.48$\times$RPM, amplitud grave si supera el 40\% de la luz del cojinete.  
+\textbf{Latigazo de aceite:} aparece a $2\times$ la frecuencia crítica, con vibraciones excesivas en la película de aceite.
+
+\subsection{Rodamientos}
+ Los rodamientos se pueden dividir por medio de etapas en sus fallos, con esto se puede llegar a determinar la posible falla, la forma en la que estas etapas se divide es la siguiente:  
+\begin{enumerate}
+    \item Ultrasonido (25–350 kHz).  
+    \item Defectos iniciales: 30k–120kcpm.  
+    \item Avance del desgaste: armónicos múltiples.  
+    \item Falla avanzada: desaparición de frecuencias discretas, reemplazadas por ruido de piso de alta frecuencia.
+\end{enumerate}
+
+\subsection{Motores de inducción AC}
+\textbf{Problemas del estator:} vibración a $2\times$ frecuencia de línea, excentricidad del entrehierro, deformaciones térmicas.  
+\textbf{Entrehierro variable:} rotores excéntricos producen vibración pulsante con bandas laterales FP.  
+
+\subsection{Problemas del rotor}
+\textbf{Barras rotas o en corto:} vibración a $1\times$ con bandas FP.  
+\textbf{Problemas de fase:} conectores flojos → vibración a $2\times$ línea con bandas laterales.  
+\textbf{Espiras flojas del estator:} vibración a frecuencia de paso de espira (CPF).
+
+\subsection{Clasificación codificada}
+El programa divide todas estas fallas en la siguiente forma a partir de las tablas de charlotte, el codigo se utiliza para dar referencia al problema para que luego en las tablas impresas al final de todos los pdf puedas enlazarlos y saber a que problema es al que se hace referenca, ej. el desbalanceo de rotor tiene el código EM01, y sucesivamente las demás fallas tienen el suyo. \cite{ISO10816-3} \cite{ISO20816-1}:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|c|l|X|}
+\hline
+\textbf{Código} & \textbf{Falla} & \textbf{Descripción} \\
+\hline
+EM01 & Desbalanceo del rotor & Vibración $1\times$ dominante en radial; aumenta con RPM. \\
+EM02 & Desalineación angular & Elevación de $2\times$ y $3\times$, con componentes axiales. \\
+EM03 & Desalineación paralela & Componentes $1\times$ y $2\times$ con desfase entre soportes. \\
+EM04 & Holgura mecánica & Armónicos de $1\times$ y subarmónicos. \\
+EM05 & Holgura estructural & Respuesta 1–3$\times$ con modulación irregular. \\
+EM06 & Resonancia estructural & Picos agudos, factor Q alto, sensibilidad extrema. \\
+EM07 & Soft foot & Variaciones de fase/$1\times$ al apretar pernos; componente axial. \\
+EM08 & Eje doblado & $1\times$ dominante con componentes axiales y $2\times$ moderado. \\
+EM09 & Rotor excéntrico & $1\times$ radial elevado con bandas laterales. \\
+EM10 & Barras de rotor rotas & Bandas laterales 1–2$\times$, moduladas por resbalamiento. \\
+EM11 & Rotor flojo/roce & Vibración subsíncrona, impactos y armónicos impares. \\
+EM12 & Problemas estator & Componentes a $2\times$ línea y picos a $1\times$ línea $\pm$ mecánico. \\
+EM13 & Armónicos de línea & Elevación de $2\times$ y $3\times$ con modulación. \\
+EM14 & Rodamiento - pista externa & BPFO y armónicos con bandas laterales. \\
+EM15 & Rodamiento - pista interna & BPFI dominante, modulado con $1\times$. \\
+EM16 & Rodamiento - elemento & BSF y armónicos, alta frecuencia. \\
+EM17 & Rodamiento - jaula & FTF y subarmónicos con impulsos repetitivos. \\
+EM18 & Lubricación deficiente & Crecimiento en alta frecuencia, ruido de fondo. \\
+EM19 & Problemas acoplamiento & Armónicos 1–3$\times$, variaciones por carga. \\
+EM20 & Ventilador/auxiliares & Picos de aspas/paletas, subarmónicos modulados. \\
+\hline
+\end{tabularx}
+\caption{Clasificación codificada de fallas según Tablas de Charlotte}
+\end{table}
+
+
+
+
+
